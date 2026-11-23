@@ -1,33 +1,31 @@
 [gd_scene format=3 uid="uid://dn3crwwvv0fkp"]
 
-[ext_resource type="Script" uid="uid://cdbhmy4jmxdtc" path="res://boid.gd" id="1_dg2sk"]
-[ext_resource type="Shader" uid="uid://dvj3gpolsdohf" path="res://material.tres" id="1_rwlh6"]
+[ext_resource type="Script" uid="uid://cdbhmy4jmxdtc" path="res://scripts/boid.gd" id="1_dg2sk"]
+[ext_resource type="Shader" uid="uid://dvj3gpolsdohf" path="res://assets/material.tres" id="1_vrn0v"]
 [ext_resource type="Texture2D" uid="uid://bw7u8674l8d0r" path="res://icon.svg" id="2_dg2sk"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_i75ld"]
-shader = ExtResource("1_rwlh6")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5r8tn"]
+shader = ExtResource("1_vrn0v")
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_rwlh6"]
-radius = 6.0827627
+[sub_resource type="CircleShape2D" id="CircleShape2D_vrn0v"]
+radius = 39.45884
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dg2sk"]
-size = Vector2(32, 64)
-
-[node name="Boid" type="Area2D" unique_id=408835459]
+[node name="Boid" type="CharacterBody2D" unique_id=1607890498]
 script = ExtResource("1_dg2sk")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=31302116]
-material = SubResource("ShaderMaterial_i75ld")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1198298169]
+material = SubResource("ShaderMaterial_5r8tn")
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("2_dg2sk")
 
-[node name="Body" type="CollisionShape2D" parent="." unique_id=734171909]
-position = Vector2(0, 2)
-shape = SubResource("CircleShape2D_rwlh6")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=752465389]
+polygon = PackedVector2Array(0, -7, -7, 7.5, 7, 7.5)
 
-[node name="Vision" type="Area2D" parent="." unique_id=1299486521]
+[node name="Vision" type="Area2D" parent="." unique_id=1411242865]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Vision" unique_id=470141139]
-position = Vector2(0, -16)
-shape = SubResource("RectangleShape2D_dg2sk")
-debug_color = Color(0.82644665, 0.39565778, 0.092717536, 0.41960785)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vision" unique_id=389841879]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_vrn0v")
+
+[connection signal="area_entered" from="Vision" to="." method="_on_vision_area_entered"]
+[connection signal="area_exited" from="Vision" to="." method="_on_vision_area_exited"]
