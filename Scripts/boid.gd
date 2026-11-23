@@ -11,21 +11,19 @@ var avg_heading := Vector2(1, 0)
 var avg_pos := Vector2.ZERO
 var separation_vec: Vector2
 
+# "rënuíß bëp" - macbook keyboard, 2026
 func _physics_process(delta: float) -> void:
 	rotation = Vector2.UP.angle_to(direction)
 	var collision: KinematicCollision2D = move_and_collide(direction * BOID_SPEED)
 	
 	if !collision:
-		direction = boid_alg()
+		direction = lerp(direction, boid_alg(), 0.9)
 		return
 	
 	# bounces boids off of walls just temporarily
 	if collision.get_collider() is TileMapLayer:
 		direction = (collision.get_position() - collision.get_normal()).direction_to(position)
 		direction = direction.normalized()
-	
-	#print("rënuíß")
-	pass
 
 func boid_alg():
 	avg_heading = direction
@@ -47,15 +45,16 @@ func boid_alg():
 		return direction
 	
 	# finds the average
-	avg_heading /= num_boids_seen
+	avg_heading /= (num_boids_seen + 1)
 	avg_pos /= num_boids_seen
 	
 	# finds vector form current pos to avg_pos (center of nearest boids)
-	var center_pos_vec = position.direction_to(avg_pos)
+	var center_pos_vec = position.direction_to(avg_pos) * (1 - (position.distance_to(avg_pos) / $Vision/CollisionShape2D.shape.radius))
 	
 	var boid_force = (
-		separation_vec * 0.5 +
-		avg_heading * 5
+		separation_vec.normalized() * 1 +
+		avg_heading * 5 +
+		center_pos_vec * 1.2
 	)
 	return (direction + boid_force).normalized()
 
@@ -67,23 +66,3 @@ func _on_vision_body_entered(body: Node2D) -> void:
 func _on_vision_body_exited(body: Node2D) -> void:
 	if body.is_in_group("boids"):
 		boids_seen.erase(body)
-
-#avg_heading = 0
-	#avg_pos = Vector2.ZERO
-	#
-	#num_boids_seen = len(boids_seen)
-	#for boid in boids_seen:
-		#if boid == self:
-			#continue
-	#
-		#avg_heading += boid.rotation_degrees
-		#avg_pos += boid.global_position
-		#print(avg_heading, "    ", num_boids_seen)
-	#
-	## alignment
-	#avg_heading = (avg_heading / num_boids_seen) if num_boids_seen > 0 else rotation_degrees
-	#rotation_degrees = lerp(rotation_degrees, avg_heading, rotation_speed * delta)
-#
-	## cohesion
-	#avg_pos = (avg_pos / num_boids_seen) if num_boids_seen > 0 else position
-	##global_position += lerp(global_position, avg_pos, 0.0001)
