@@ -1,7 +1,5 @@
 extends Node2D
 
-@export var num_boids = 15
-
 var boid = preload("res://scenes/boid.tscn")
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -11,4 +9,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var instance = boid.instantiate()
 		add_child(instance)
 		instance.global_position = mouse_pos
-		instance.rotation = randi_range(0, 360)
+		instance.direction = Vector2(
+			randf_range(-1, 1),
+			randf_range(-1, 1)
+		).normalized()
+		instance.add_to_group("boids")
