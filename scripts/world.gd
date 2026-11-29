@@ -13,4 +13,5 @@ func _unhandled_input(event: InputEvent) -> void:
 			randf_range(-1, 1),
 			randf_range(-1, 1)
 		).normalized()
+		#instance.scale = Vector2(0.25, 0.25)
 		instance.add_to_group("boids")

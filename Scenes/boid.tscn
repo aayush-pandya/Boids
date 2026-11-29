@@ -11,7 +11,7 @@ shader = ExtResource("1_vrn0v")
 radius = 40.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vrn0v"]
-radius = 80.0
+radius = 60.0
 
 [node name="Boid" type="CharacterBody2D" unique_id=1607890498]
 collision_layer = 3
@@ -35,8 +35,16 @@ collision_layer = 0
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Vision" unique_id=389841879]
-position = Vector2(0, -8)
+position = Vector2(0, -24)
 shape = SubResource("CircleShape2D_vrn0v")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1096443287]
+target_position = Vector2(-1, -48)
+collision_mask = 4
+
+[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=47605764]
+target_position = Vector2(1, -48)
+collision_mask = 4
 
 [connection signal="body_entered" from="Vision" to="." method="_on_vision_body_entered"]
 [connection signal="body_exited" from="Vision" to="." method="_on_vision_body_exited"]
