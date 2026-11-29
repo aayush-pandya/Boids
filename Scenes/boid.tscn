@@ -15,16 +15,13 @@ radius = 60.0
 
 [node name="Boid" type="CharacterBody2D" unique_id=1607890498]
 collision_layer = 3
+collision_mask = 0
 script = ExtResource("1_dg2sk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1198298169]
 material = SubResource("ShaderMaterial_5r8tn")
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("2_dg2sk")
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=752465389]
-polygon = PackedVector2Array(0, -7, -7, 7.5, 7, 7.5)
-disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=895267786]
 scale = Vector2(0.125, 0.125)
@@ -40,10 +37,6 @@ shape = SubResource("CircleShape2D_vrn0v")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1096443287]
 target_position = Vector2(-1, -48)
-collision_mask = 4
-
-[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=47605764]
-target_position = Vector2(1, -48)
 collision_mask = 4
 
 [connection signal="body_entered" from="Vision" to="." method="_on_vision_body_entered"]
